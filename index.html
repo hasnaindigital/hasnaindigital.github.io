@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#080b18">
 <meta name="description" content="Hasnain Digital — creative design, spreadsheets, websites and practical AI solutions for small businesses.">
 <title>Hasnain Digital — Build Your Next Idea</title>
+<link rel="icon" type="image/webp" href="assets/hasnain-mark.webp">
+<link rel="preload" as="image" href="assets/hasnain-mark.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -31,6 +33,32 @@ background-size:58px 58px;mask-image:linear-gradient(to bottom,black,transparent
 @keyframes floatTwo{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-95px,70px) scale(.88)}}
 @keyframes floatThree{0%,100%{transform:translate(0,0)}50%{transform:translate(55px,-85px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+/* Swipe-reactive liquid wallpaper */
+.liquid-scene{position:fixed;inset:-12%;z-index:-1;overflow:hidden;pointer-events:none;isolation:isolate}
+.liquid-scene:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#0b1430 0%,transparent 65%);opacity:.55}
+.liquid-blob{position:absolute;width:46vw;height:46vw;min-width:300px;min-height:300px;border-radius:43% 57% 61% 39%/44% 42% 58% 56%;filter:blur(42px);opacity:.24;mix-blend-mode:screen;will-change:transform,border-radius}
+.liquid-blob.a{left:-10%;top:7%;background:radial-gradient(circle at 35% 35%,#55c8ff,#6656d8 52%,transparent 72%);animation:liquidMorph 18s ease-in-out infinite alternate;transform:translate3d(calc(var(--mx,0px)*.25),calc(var(--scroll-shift,0px)*-.22 + var(--my,0px)*.2),0)}
+.liquid-blob.b{right:-8%;top:28%;background:radial-gradient(circle at 40% 40%,#b18aff,#456bdb 52%,transparent 72%);animation:liquidMorph 23s ease-in-out infinite alternate-reverse;transform:translate3d(calc(var(--mx,0px)*-.3),calc(var(--scroll-shift,0px)*.28 + var(--my,0px)*-.2),0)}
+.liquid-blob.c{left:28%;bottom:-18%;width:38vw;height:38vw;background:radial-gradient(circle at 45% 45%,#55efd1,#287fc5 52%,transparent 72%);animation:liquidMorph 20s ease-in-out infinite alternate;transform:translate3d(calc(var(--mx,0px)*.18),calc(var(--scroll-shift,0px)*-.14),0)}
+@keyframes liquidMorph{0%{border-radius:43% 57% 61% 39%/44% 42% 58% 56%;scale:1;rotate:0deg}50%{border-radius:61% 39% 43% 57%/55% 61% 39% 45%;scale:1.12;rotate:14deg}100%{border-radius:35% 65% 56% 44%/62% 38% 62% 38%;scale:.94;rotate:-12deg}}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:42px;height:42px;object-fit:cover;border-radius:12px;border:1px solid #6aaaff66;box-shadow:0 0 22px #6aaaff25}.brand span{display:block}
+.portfolio-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:17px}
+.work-card{overflow:hidden;border:1px solid #314364;border-radius:20px;background:linear-gradient(150deg,#162442,#0d1427);transition:transform .25s,border-color .25s,box-shadow .25s}
+.work-card:hover{transform:translateY(-6px);border-color:#7bbaff;box-shadow:0 20px 48px #0006}
+.work-image{height:245px;overflow:hidden;background:linear-gradient(135deg,#142747,#11172e);display:grid;place-items:center;position:relative}
+.work-image img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .6s}
+.work-card:hover .work-image img{transform:scale(1.045)}
+.work-copy{padding:18px 20px 20px}.work-copy h3{font-size:1.1rem;margin:0 0 5px}.work-copy p{margin:0;color:var(--muted);font-size:.88rem}
+.sheet-art{width:82%;padding:15px;border-radius:14px;background:#f7fbff;color:#14243d;box-shadow:0 18px 50px #0006;transform:rotate(-5deg)}
+.sheet-top{display:flex;gap:5px;margin-bottom:12px}.sheet-top i{width:7px;height:7px;border-radius:50%;background:#7eb5ef}.sheet-title{font-size:.75rem;font-weight:800;color:#176b4a;margin-bottom:8px}.sheet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.sheet-grid span{height:21px;background:#e4edf5;border-radius:3px}.sheet-grid span:nth-child(-n+3){background:#c7efdb}
+.web-art{width:83%;height:75%;padding:12px;border:1px solid #8bbcff88;border-radius:14px;background:#0b1429;box-shadow:0 18px 50px #0006;transform:rotate(4deg)}
+.web-bar{height:12px;border-radius:5px;background:#243b60;margin-bottom:12px}.web-hero{height:58px;border-radius:8px;background:linear-gradient(110deg,#60b9ff,#9c8cff);margin-bottom:10px}.web-lines{height:8px;width:72%;border-radius:5px;background:#34496b;margin:7px 0}.web-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}.web-tiles i{height:40px;border-radius:6px;background:#203453;border:1px solid #49638c}
+.chat-art{width:80%;display:grid;gap:10px}.chat-bubble{padding:12px 15px;border-radius:15px;background:#1c3154;border:1px solid #45658f;color:#dcecff;font-size:.78rem;max-width:85%}.chat-bubble.reply{justify-self:end;background:linear-gradient(110deg,#5b9ee8,#8d7be6);color:#081327;border:0}
+.about-art{position:relative;overflow:hidden}.about-art img{width:min(240px,75%);height:auto;border-radius:24px;filter:drop-shadow(0 16px 30px #0008)}
+@media(max-width:850px){.portfolio-grid{grid-template-columns:1fr 1fr}.work-image{height:220px}}
+@media(max-width:580px){.portfolio-grid{grid-template-columns:1fr}.work-image{height:240px}.brand img{width:36px;height:36px}.brand{font-size:1rem}}
+
 a{color:inherit;text-decoration:none}.container{width:min(1140px,91%);margin:auto}
 header{position:sticky;top:0;z-index:20;background:#080b18dc;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}
 nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
@@ -81,9 +109,10 @@ footer{padding:28px 0;border-top:1px solid #ffffff13;color:#8795b2;font-size:.87
 </head>
 <body>
 <div class="ambient" aria-hidden="true"><span class="orb one"></span><span class="orb two"></span><span class="orb three"></span></div>
+<div class="liquid-scene" aria-hidden="true"><span class="liquid-blob a"></span><span class="liquid-blob b"></span><span class="liquid-blob c"></span></div>
 <header><nav class="container">
-  <a class="brand" href="#home">HASNAIN <b>DIGITAL.</b></a>
-  <div class="navlinks"><a href="#services">Services</a><a href="#process">How it works</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  <a class="brand" href="#home"><img src="assets/hasnain-mark.webp" alt="Hasnain Digital crowned H logo"><span>HASNAIN <b>DIGITAL.</b></span></a>
+  <div class="navlinks"><a href="#services">Services</a><a href="#work">Portfolio</a><a href="#process">How it works</a><a href="#about">About</a><a href="#contact">Contact</a></div>
   <a class="btn primary mobile-cta" href="#contact">Let's talk ↗</a>
 </nav></header>
 <main>
@@ -125,6 +154,16 @@ footer{padding:28px 0;border-top:1px solid #ffffff13;color:#8795b2;font-size:.87
   </div>
 </section>
 
+<section class="container" id="work">
+  <div class="section-head"><div class="kicker">A look inside the studio</div><h2>Ideas turned into visuals.</h2><p>A few examples of the kind of creative and digital work Hasnain Digital can help plan and create.</p></div>
+  <div class="portfolio-grid">
+    <article class="work-card"><div class="work-image"><img src="assets/brand-poster.webp" alt="Hasnain Digital neon purple and blue promotional poster featuring its crowned H mark, AI assistant and spreadsheet visuals" loading="lazy"></div><div class="work-copy"><h3>Brand & promotional design</h3><p>Neon visual identity, poster layout and service promotion.</p></div></article>
+    <article class="work-card"><div class="work-image"><div class="sheet-art" aria-hidden="true"><div class="sheet-top"><i></i><i></i><i></i></div><div class="sheet-title">SALES OVERVIEW</div><div class="sheet-grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div><div class="work-copy"><h3>Excel & data dashboards</h3><p>Organised tables, simple trackers and clear spreadsheet layouts.</p></div></article>
+    <article class="work-card"><div class="work-image"><div class="web-art" aria-hidden="true"><div class="web-bar"></div><div class="web-hero"></div><div class="web-lines"></div><div class="web-lines" style="width:52%"></div><div class="web-tiles"><i></i><i></i><i></i></div></div></div><div class="work-copy"><h3>Modern website layouts</h3><p>Clean landing pages designed for phones and desktop screens.</p></div></article>
+    <article class="work-card"><div class="work-image"><div class="chat-art" aria-hidden="true"><div class="chat-bubble">Hi! How can I help today?</div><div class="chat-bubble reply">I need help with a service.</div><div class="chat-bubble">Sure — choose a topic and I'll guide you.</div></div></div><div class="work-copy"><h3>AI chatbot concepts</h3><p>Friendly FAQ flows and helpful customer question journeys.</p></div></article>
+  </div>
+</section>
+
 <section class="container" id="process">
   <div class="section-head"><div class="kicker">Simple process</div><h2>From message to finished work.</h2><p>Clear steps help everyone know what to expect before a project starts.</p></div>
   <div class="process">
@@ -136,7 +175,7 @@ footer{padding:28px 0;border-top:1px solid #ffffff13;color:#8795b2;font-size:.87
 
 <section class="container" id="about">
   <div class="about-grid">
-    <div class="about-art">✦</div>
+    <div class="about-art"><img src="assets/hasnain-mark.webp" alt="Hasnain Digital crowned H brand mark" loading="lazy"></div>
     <div class="about-copy"><div class="kicker">A little about us</div><h2>Small studio energy. Big attention to detail.</h2><p>Hasnain Digital is a growing independent digital-services project. The goal is simple: make useful digital work approachable, communicate clearly and agree on expectations before every project.</p><div class="points"><span>Friendly communication</span><span>Clear project scope</span><span>Fair, agreed pricing</span></div></div>
   </div>
 </section>
@@ -149,6 +188,23 @@ footer{padding:28px 0;border-top:1px solid #ffffff13;color:#8795b2;font-size:.87
 </section>
 </main>
 <footer><div class="container footer-inner"><span>© <span id="year"></span> Hasnain Digital. All rights reserved.</span><span>Designed to turn ideas into digital work.</span></div></footer>
-<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+(() => {
+  const root=document.documentElement;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced) return;
+  let ticking=false;
+  const updateScroll=()=>{root.style.setProperty('--scroll-shift', `${Math.min(window.scrollY,2400)*0.22}px`);ticking=false;};
+  window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(updateScroll);ticking=true;}},{passive:true});
+  window.addEventListener('pointermove',e=>{
+    const x=(e.clientX/window.innerWidth-.5)*150;
+    const y=(e.clientY/window.innerHeight-.5)*110;
+    root.style.setProperty('--mx',`${x}px`);root.style.setProperty('--my',`${y}px`);
+  },{passive:true});
+  window.addEventListener('pointerleave',()=>{root.style.setProperty('--mx','0px');root.style.setProperty('--my','0px');});
+  updateScroll();
+})();
+</script>
 </body>
 </html>
