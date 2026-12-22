@@ -1,161 +1,285 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Discover The Royal Bites: delicious food, a welcoming atmosphere and a menu made for good moments. Explore our sample menu and get in touch.">
-  <meta name="theme-color" content="#090806">
-  <title>The Royal Bites | Good Food • Good Mood</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{--bg:#090806;--panel:#15110b;--gold:#e9b83f;--gold2:#ffd76a;--cream:#f7f0df;--muted:#bdb4a3;--line:rgba(233,184,63,.25)}
-    *{box-sizing:border-box;scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--cream);font-family:"DM Sans",sans-serif}
-    a{color:inherit;text-decoration:none}
-    .wrap{width:min(1160px,92%);margin:auto}
-    header{position:sticky;top:0;z-index:20;background:rgba(9,8,6,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .brand{display:flex;align-items:center;gap:10px;font-family:"Playfair Display",serif;font-weight:800;color:var(--gold2);font-size:1.28rem;line-height:1}
-    .crown{font-size:2rem}
-    .links{display:flex;align-items:center;gap:27px;color:#eee5d4;font-size:.92rem}
-    .links a:hover{color:var(--gold2)}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 19px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#171006;font-weight:700;border:1px solid var(--gold);transition:.2s;cursor:pointer}
-    .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
-    .btn.outline{background:transparent;color:var(--gold2)}
-    .menu-toggle{display:none;background:none;color:var(--gold2);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:1.2rem}
-    .hero{min-height:610px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:65px 0;background:radial-gradient(ellipse at 80% 45%,rgba(151,89,15,.16),transparent 48%)}
-    .eyebrow{color:var(--gold2);letter-spacing:.22em;text-transform:uppercase;font-size:.76rem;font-weight:700}
-    h1,h2,h3{font-family:"Playfair Display",serif}
-    h1{font-size:clamp(3rem,6vw,5.4rem);line-height:.98;margin:16px 0;color:var(--gold2)}
-    .hero p{color:#e4dac9;font-size:1.1rem;line-height:1.8;max-width:520px}
-    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
-    .hero-art{position:relative}
-    .hero-art img{width:100%;display:block;border-radius:18px;border:1px solid var(--line);box-shadow:0 25px 70px #0009}
-    .hero-note{position:absolute;bottom:18px;left:18px;background:#090806d9;border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:var(--gold2);font-family:"Playfair Display",serif}
-    .features{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:23px 0;margin-bottom:80px;text-align:center}
-    .features div{padding:8px;border-right:1px solid var(--line);color:var(--muted);font-size:.9rem}
-    .features div:last-child{border:0}.features strong{display:block;color:var(--gold2);font-size:1rem;margin-bottom:5px}
-    section{padding:70px 0}
-    .section-head{text-align:center;max-width:650px;margin:0 auto 38px}
-    .section-head h2{font-size:clamp(2.2rem,4vw,3.2rem);margin:10px 0;color:var(--gold2)}
-    .section-head p{color:var(--muted);line-height:1.7}
-    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .dish{background:linear-gradient(145deg,#1a150d,#100e0a);border:1px solid var(--line);border-radius:16px;padding:23px;transition:.2s}
-    .dish:hover{transform:translateY(-4px);border-color:var(--gold)}
-    .dish-icon{font-size:2rem}.dish h3{font-size:1.35rem;margin:12px 0 7px}.dish p{color:var(--muted);line-height:1.6;font-size:.92rem;min-height:46px}
-    .price{color:var(--gold2);font-weight:700;font-size:1.1rem}
-    .sample{display:block;color:#9e927e;font-size:.75rem;margin-top:9px}
-    .gallery{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px}
-    .gallery img{width:100%;height:220px;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
-    .gallery img:first-child{height:454px;grid-row:span 2}
-    .about{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center;background:linear-gradient(120deg,#171108,#0b0906);border:1px solid var(--line);border-radius:22px;padding:clamp(25px,5vw,55px)}
-    .about h2{font-size:2.7rem;color:var(--gold2);margin:10px 0}
-    .about p{color:var(--muted);line-height:1.85}
-    .about-mark{font-size:8rem;text-align:center;color:var(--gold2);text-shadow:0 10px 45px #d99b2a55}
-    .contact{text-align:center;background:radial-gradient(ellipse at center,#2a1b08 0%,#090806 68%);border-top:1px solid var(--line)}
-    .contact h2{font-size:clamp(2.2rem,4vw,3.2rem);color:var(--gold2);margin:12px 0}
-    .contact p{color:var(--muted);margin:0 auto 25px;max-width:560px;line-height:1.7}
-    footer{border-top:1px solid var(--line);padding:25px 0;color:#a89d8b;font-size:.85rem}
-    .footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-    @media(max-width:800px){.links{display:none;position:absolute;top:76px;left:0;right:0;background:#0d0b08;padding:20px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.links.open{display:flex}.menu-toggle{display:block}.nav>.btn{display:none}.hero{grid-template-columns:1fr;padding:48px 0}.hero-art{order:-1}.features{grid-template-columns:repeat(2,1fr);margin-bottom:35px}.features div:nth-child(2){border-right:0}.features div:nth-child(-n+2){border-bottom:1px solid var(--line)}.menu-grid{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}.about-mark{font-size:5rem}.gallery{grid-template-columns:1fr 1fr}.gallery img:first-child{height:240px;grid-row:auto;grid-column:span 2}}
-    @media(max-width:520px){.menu-grid{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}.gallery img{height:150px}.gallery img:first-child{height:190px}.hero p{font-size:1rem}.features div{font-size:.8rem}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<meta name="description" content="Hasnain Digital Studio creates mobile-friendly websites and smart digital solutions for small businesses in Malaysia and worldwide. Explore website design, graphic design, chatbot planning and business support.">
+<meta name="author" content="Hasnain Digital Studio">
+<meta name="keywords" content="Hasnain Digital Studio, Hasnain Digital Studio Malaysia, websites and smart business solutions, small business website design Malaysia, business websites, landing page design, salon website, restaurant website, graphic design, chatbot planning">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://hasnaindigital.github.io/">
+<title>Hasnain Digital Studio | Websites & Smart Business Solutions</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hasnain Digital Studio">
+<meta property="og:title" content="Hasnain Digital Studio | Websites & Smart Business Solutions">
+<meta property="og:description" content="Websites and smart business solutions for small businesses in Malaysia and worldwide. Explore mobile-friendly websites, graphic design and chatbot planning.">
+<meta property="og:url" content="https://hasnaindigital.github.io/">
+<meta property="og:image" content="https://hasnaindigital.github.io/brand-poster.webp">
+<meta property="og:image:alt" content="Hasnain Digital brand poster">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hasnain Digital Studio | Websites & Smart Business Solutions">
+<meta name="twitter:description" content="Websites and smart business solutions for small businesses in Malaysia and worldwide.">
+<meta name="twitter:image" content="https://hasnaindigital.github.io/brand-poster.webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Hasnain Digital Studio",
+  "alternateName": "Hasnain Digital",
+  "url": "https://hasnaindigital.github.io/",
+  "logo": "https://hasnaindigital.github.io/hasnain-mark.webp",
+  "description": "Websites and smart business solutions for small businesses, including mobile-friendly websites, promotional graphic design, chatbot planning and spreadsheet support. Based in Malaysia and welcoming remote enquiries worldwide.",
+  "areaServed": ["Malaysia", "Worldwide (remote projects)"],
+  "contactPoint": {"@type": "ContactPoint", "contactType": "customer enquiries", "url": "https://wa.me/60134559110"},
+  "sameAs": [],
+  "knowsAbout": [
+    "Small business websites",
+    "Chatbot planning",
+    "Promotional graphic design",
+    "Excel spreadsheets and data organisation"
+  ]
+}
+</script>
+<link rel="icon" type="image/webp" href="hasnain-mark.webp">
+<link rel="preload" as="image" href="hasnain-mark.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080b18;--panel:#10172b;--panel2:#141e38;--ink:#f6f7ff;--muted:#a7b2cc;--line:#263452;--blue:#69b7ff;--violet:#a78bfa;--mint:#7cebd0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;line-height:1.65;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-25%;pointer-events:none;z-index:-2;background:
+radial-gradient(ellipse at 18% 22%,#2859a044 0%,transparent 30%),
+radial-gradient(ellipse at 78% 18%,#8055c744 0%,transparent 28%),
+radial-gradient(ellipse at 70% 78%,#176d8060 0%,transparent 32%),
+radial-gradient(ellipse at 15% 82%,#3b3a9940 0%,transparent 30%);
+background-size:140% 140%;animation:auroraDrift 22s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.16;
+background-image:linear-gradient(#9dbfff12 1px,transparent 1px),linear-gradient(90deg,#9dbfff12 1px,transparent 1px);
+background-size:58px 58px;mask-image:linear-gradient(to bottom,black,transparent 82%)}
+.ambient{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.2;mix-blend-mode:screen}
+.orb.one{width:300px;height:300px;left:-120px;top:22%;background:radial-gradient(circle,#62b9ff 0%,#5376ff55 42%,transparent 72%);animation:floatOne 19s ease-in-out infinite}
+.orb.two{width:390px;height:390px;right:-170px;top:48%;background:radial-gradient(circle,#a78bfa 0%,#8d5cff55 42%,transparent 72%);animation:floatTwo 24s ease-in-out infinite}
+.orb.three{width:240px;height:240px;left:48%;bottom:-150px;background:radial-gradient(circle,#5ce5c5 0%,#45b7d455 42%,transparent 72%);animation:floatThree 17s ease-in-out infinite}
+@keyframes auroraDrift{0%{transform:translate3d(-2%,0,0) rotate(0deg);filter:hue-rotate(0deg)}100%{transform:translate3d(2%,-2%,0) rotate(8deg);filter:hue-rotate(24deg)}}
+@keyframes floatOne{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(90px,-65px) scale(1.18)}}
+@keyframes floatTwo{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-95px,70px) scale(.88)}}
+@keyframes floatThree{0%,100%{transform:translate(0,0)}50%{transform:translate(55px,-85px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+/* Swipe-reactive liquid wallpaper */
+.liquid-scene{position:fixed;inset:-12%;z-index:-1;overflow:hidden;pointer-events:none;isolation:isolate}
+.liquid-scene:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#0b1430 0%,transparent 65%);opacity:.55}
+.liquid-blob{position:absolute;width:46vw;height:46vw;min-width:300px;min-height:300px;border-radius:43% 57% 61% 39%/44% 42% 58% 56%;filter:blur(42px);opacity:.24;mix-blend-mode:screen;will-change:transform,border-radius}
+.liquid-blob.a{left:-10%;top:7%;background:radial-gradient(circle at 35% 35%,#55c8ff,#6656d8 52%,transparent 72%);animation:liquidMorph 18s ease-in-out infinite alternate;transform:translate3d(calc(var(--mx,0px)*.25),calc(var(--scroll-shift,0px)*-.22 + var(--my,0px)*.2),0)}
+.liquid-blob.b{right:-8%;top:28%;background:radial-gradient(circle at 40% 40%,#b18aff,#456bdb 52%,transparent 72%);animation:liquidMorph 23s ease-in-out infinite alternate-reverse;transform:translate3d(calc(var(--mx,0px)*-.3),calc(var(--scroll-shift,0px)*.28 + var(--my,0px)*-.2),0)}
+.liquid-blob.c{left:28%;bottom:-18%;width:38vw;height:38vw;background:radial-gradient(circle at 45% 45%,#55efd1,#287fc5 52%,transparent 72%);animation:liquidMorph 20s ease-in-out infinite alternate;transform:translate3d(calc(var(--mx,0px)*.18),calc(var(--scroll-shift,0px)*-.14),0)}
+@keyframes liquidMorph{0%{border-radius:43% 57% 61% 39%/44% 42% 58% 56%;scale:1;rotate:0deg}50%{border-radius:61% 39% 43% 57%/55% 61% 39% 45%;scale:1.12;rotate:14deg}100%{border-radius:35% 65% 56% 44%/62% 38% 62% 38%;scale:.94;rotate:-12deg}}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:42px;height:42px;object-fit:cover;border-radius:12px;border:1px solid #6aaaff66;box-shadow:0 0 22px #6aaaff25}.brand span{display:block}
+.portfolio-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:17px}
+.work-card{overflow:hidden;border:1px solid #314364;border-radius:20px;background:linear-gradient(150deg,#162442,#0d1427);transition:transform .25s,border-color .25s,box-shadow .25s}
+.work-card:hover{transform:translateY(-6px);border-color:#7bbaff;box-shadow:0 20px 48px #0006}
+.work-image{height:245px;overflow:hidden;background:linear-gradient(135deg,#142747,#11172e);display:grid;place-items:center;position:relative}
+.work-image img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .6s}
+.work-card:hover .work-image img{transform:scale(1.045)}
+.work-copy{padding:18px 20px 20px}.work-copy h3{font-size:1.1rem;margin:0 0 5px}.work-copy p{margin:0;color:var(--muted);font-size:.88rem}
+.sheet-art{width:82%;padding:15px;border-radius:14px;background:#f7fbff;color:#14243d;box-shadow:0 18px 50px #0006;transform:rotate(-5deg)}
+.sheet-top{display:flex;gap:5px;margin-bottom:12px}.sheet-top i{width:7px;height:7px;border-radius:50%;background:#7eb5ef}.sheet-title{font-size:.75rem;font-weight:800;color:#176b4a;margin-bottom:8px}.sheet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.sheet-grid span{height:21px;background:#e4edf5;border-radius:3px}.sheet-grid span:nth-child(-n+3){background:#c7efdb}
+.web-art{width:83%;height:75%;padding:12px;border:1px solid #8bbcff88;border-radius:14px;background:#0b1429;box-shadow:0 18px 50px #0006;transform:rotate(4deg)}
+.web-bar{height:12px;border-radius:5px;background:#243b60;margin-bottom:12px}.web-hero{height:58px;border-radius:8px;background:linear-gradient(110deg,#60b9ff,#9c8cff);margin-bottom:10px}.web-lines{height:8px;width:72%;border-radius:5px;background:#34496b;margin:7px 0}.web-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}.web-tiles i{height:40px;border-radius:6px;background:#203453;border:1px solid #49638c}
+.chat-art{width:80%;display:grid;gap:10px}.chat-bubble{padding:12px 15px;border-radius:15px;background:#1c3154;border:1px solid #45658f;color:#dcecff;font-size:.78rem;max-width:85%}.chat-bubble.reply{justify-self:end;background:linear-gradient(110deg,#5b9ee8,#8d7be6);color:#081327;border:0}
+.about-art{position:relative;overflow:hidden}.about-art img{width:min(240px,75%);height:auto;border-radius:24px;filter:drop-shadow(0 16px 30px #0008)}
+@media(max-width:850px){.portfolio-grid{grid-template-columns:1fr 1fr}.work-image{height:220px}}
+@media(max-width:580px){.portfolio-grid{grid-template-columns:1fr}.work-image{height:240px}.brand img{width:36px;height:36px}.brand{font-size:1rem}}
+
+a{color:inherit;text-decoration:none}.container{width:min(1140px,91%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:#080b18dc;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{font-family:"Space Grotesk";font-size:1.15rem;font-weight:700;letter-spacing:-.7px}.brand b{color:var(--blue)}
+.navlinks{display:flex;align-items:center;gap:27px;color:#b9c4dc;font-size:.92rem}.navlinks a:hover{color:white}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;border-radius:13px;padding:12px 18px;font-weight:700;font-size:.94rem;transition:.2s;cursor:pointer}
+.btn.primary{color:#07101e;background:linear-gradient(110deg,var(--blue),var(--violet));box-shadow:0 8px 32px #689eff35}.btn.primary:hover{transform:translateY(-2px);box-shadow:0 12px 36px #689eff55}
+.btn.ghost{border-color:#344568;background:#111a30;color:#edf2ff}.btn.ghost:hover{background:#1b2947}
+.hero{padding:94px 0 82px;display:grid;grid-template-columns:1.08fr .92fr;gap:55px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border-radius:99px;border:1px solid #45608a;background:#14213c;color:#c5dcff;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.12;letter-spacing:-1.3px}h1{font-size:clamp(3rem,6.5vw,5.35rem);margin:22px 0 18px;letter-spacing:-3.5px}
+.gradient{background:linear-gradient(100deg,#83d0ff 0%,#a99aff 52%,#7cebd0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.12rem;color:var(--muted);max-width:590px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.trustline{display:flex;gap:20px;flex-wrap:wrap;margin-top:30px;color:#9ba9c5;font-size:.86rem}.trustline span{display:flex;align-items:center;gap:7px}
+.showcase{position:relative;padding:24px;border-radius:28px;border:1px solid #3a4d77;background:linear-gradient(145deg,#172746dd,#0d1428ee);box-shadow:0 30px 90px #0008;overflow:hidden;animation:showcaseRise 1s cubic-bezier(.2,.75,.25,1) both}
+@keyframes showcaseRise{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.showcase:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:#8e8aff26;filter:blur(35px);right:-65px;top:-90px}
+.show-top{display:flex;justify-content:space-between;align-items:center;color:#b7c8e8;font-size:.82rem}.window-dots{display:flex;gap:5px}.window-dots i{width:7px;height:7px;background:#63799e;border-radius:50%}
+.preview{position:relative;margin-top:24px;border:1px solid #34476d;background:linear-gradient(145deg,#0d1830,#0a1121);border-radius:19px;padding:23px;box-shadow:inset 0 1px #ffffff0c}
+.preview-tag{font-size:.72rem;color:#94a9d0;text-transform:uppercase;letter-spacing:.15em}.preview h3{font-size:1.75rem;margin:10px 0}.preview p{color:#aab8d2;font-size:.9rem;margin:0}
+.preview-bars{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}.preview-bars div{border-radius:12px;padding:13px;background:linear-gradient(135deg,#1d3154,#19213d);border:1px solid #344568;font-size:.84rem;color:#dce7ff}
+.preview-bars b{display:block;font-size:1.1rem;margin-bottom:2px}
+.floating{position:absolute;right:-13px;bottom:22px;background:#e7fbf7;color:#102c34;padding:12px 16px;border-radius:14px;font-size:.83rem;font-weight:800;box-shadow:0 12px 35px #0005;transform:rotate(3deg)}
+section{padding:76px 0}.section-head{max-width:690px;margin-bottom:32px}.kicker{color:var(--mint);font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+h2{font-size:clamp(2.1rem,4vw,3.2rem);margin:9px 0 13px}.section-head p{color:var(--muted);margin:0}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.card{position:relative;overflow:hidden;background:linear-gradient(155deg,#141f39,#0d1427);border:1px solid var(--line);border-radius:19px;padding:23px;min-height:245px;transition:.22s}
+.card:hover{transform:translateY(-5px);border-color:#6685bb;box-shadow:0 18px 40px #0004}
+.card .emoji{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#24385d;font-size:1.45rem}
+.card h3{font-size:1.2rem;margin:19px 0 8px;letter-spacing:-.4px}.card p{font-size:.9rem;color:var(--muted);margin:0 0 18px}
+.card a{font-size:.87rem;font-weight:800;color:#a8d6ff}.card a:hover{color:white}
+.process{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.process article{padding:23px;border:1px solid var(--line);border-radius:18px;background:#10182c}
+.num{font-family:"Space Grotesk";font-size:2rem;font-weight:700;color:#7fc4ff}.process h3{font-size:1.2rem;margin:8px 0}.process p{color:var(--muted);font-size:.92rem;margin:0}
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;align-items:center}
+.about-art{border:1px solid #344568;border-radius:24px;min-height:260px;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,#344b80,#111a31 65%);font-size:5rem}
+.about-copy p{color:var(--muted)}
+.points{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.points span{border:1px solid #344568;background:#111a30;border-radius:99px;padding:7px 12px;color:#c9d7f2;font-size:.83rem}
+.contact-box{border:1px solid #526b9a;border-radius:27px;padding:clamp(25px,5vw,48px);background:radial-gradient(ellipse at 90% 0%,#5564ad55,transparent 45%),linear-gradient(115deg,#17294a,#201d45);display:flex;align-items:center;justify-content:space-between;gap:25px}
+.contact-box h2{max-width:600px}.contact-box p{color:#c0cbe2;max-width:600px;margin:0}
+footer{padding:28px 0;border-top:1px solid #ffffff13;color:#8795b2;font-size:.87rem}
+.footer-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.mobile-cta{display:none}
+@media(max-width:900px){.hero{gap:30px}.services{grid-template-columns:repeat(2,1fr)}.navlinks{gap:15px}}
+@media(max-width:680px){nav{height:68px}.navlinks{display:none}.mobile-cta{display:inline-flex}.hero{grid-template-columns:1fr;padding:66px 0 55px}h1{letter-spacing:-2.2px}.showcase{max-width:520px}.services,.process,.about-grid{grid-template-columns:1fr}.about-art{min-height:190px}.contact-box{display:block}.contact-box .btn{margin-top:22px}section{padding:58px 0}.floating{right:5px}}
+
+/* Expanded information, FAQ and search-friendly content */
+.detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.detail-card,.faq-item{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#121d35,#0d1427);padding:22px}
+.detail-card h3,.faq-item h3{margin:8px 0}.detail-card p,.faq-item p{color:var(--muted);margin:0;font-size:.94rem}
+.detail-icon{font-size:1.45rem}.price-note{margin-top:18px;padding:18px 20px;border:1px solid #45618d;border-radius:16px;background:#111c35;color:#cbd8f1}
+.faq-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}.faq-item h3{font-size:1rem}
+.service-area{border:1px solid #344568;border-radius:20px;padding:24px;background:linear-gradient(120deg,#132344,#171936)}
+.service-area p{color:var(--muted);margin-bottom:0}
+@media(max-width:680px){.detail-grid,.faq-list{grid-template-columns:1fr}}
+
+</style>
 </head>
 <body>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#home"><span class="crown">♛</span><span>The Royal Bites</span></a>
-    <nav class="links" id="navLinks" aria-label="Main navigation">
-      <a href="#home">Home</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a>
-    </nav>
-    <a class="btn outline" href="#contact">✆ WhatsApp Enquiry</a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-  </div>
-</header>
-
+<div class="ambient" aria-hidden="true"><span class="orb one"></span><span class="orb two"></span><span class="orb three"></span></div>
+<div class="liquid-scene" aria-hidden="true"><span class="liquid-blob a"></span><span class="liquid-blob b"></span><span class="liquid-blob c"></span></div>
+<header><nav class="container">
+  <a class="brand" href="#home"><img src="hasnain-mark.webp" alt="Hasnain Digital Studio crowned H logo"><span>HASNAIN <b>DIGITAL STUDIO.</b></span></a>
+  <div class="navlinks"><a href="#services">Services</a><a href="#work">Portfolio</a><a href="#process">How it works</a><a href="#about">About</a><a href="#faq">FAQs</a><a href="#contact">Contact</a><a class="btn primary" href="#contact">Get a quote ↗</a></div>
+  <a class="btn primary mobile-cta" href="#contact">Let's talk ↗</a>
+</nav></header>
 <main>
-  <div class="wrap">
-    <section class="hero" id="home">
-      <div>
-        <div class="eyebrow">Good food • Good mood</div>
-        <h1>The Royal<br>Bites</h1>
-        <p>Delicious food, made with love. Discover satisfying favourites, welcoming vibes and a little taste of something special.</p>
-        <div class="hero-actions">
-          <a class="btn" href="#menu">🍴 Explore Menu →</a>
-          <a class="btn outline" href="#contact">✆ Enquire with us</a>
-        </div>
-      </div>
-      <div class="hero-art">
-        <img src="assets/royal-bites-hero.png" alt="The Royal Bites premium burger, fries and drink hero artwork">
-        <div class="hero-note">Taste the Royal Difference ✦</div>
-      </div>
-    </section>
-
-    <div class="features">
-      <div><strong>✦ Fresh Ingredients</strong>Made with care</div>
-      <div><strong>♢ Premium Quality</strong>Thoughtful flavours</div>
-      <div><strong>♡ Great Ambience</strong>Good times together</div>
-      <div><strong>★ Customer Loved</strong>Made for sharing</div>
+<section class="container hero" id="home">
+  <div>
+    <span class="pill"><i></i> Websites & Smart Business Solutions</span>
+    <h1>Your business deserves a <span class="gradient">better website.</span></h1>
+    <p class="lead">We create clean, mobile-friendly websites that help small businesses explain what they offer and make it easier for customers to get in touch. Based in Malaysia and open to remote projects worldwide.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="https://wa.me/60134559110?text=Hello%20Hasnain%20Digital%20Studio!%0A%0AI%27d%20like%20a%20quote%20for%20a%20website%20or%20digital%20project.%0A%0ABusiness%20name%3A%0AWhat%20I%20need%3A%0AMain%20goal%3A%0APages%20or%20features%3A%0ATarget%20launch%20date%3A%0A%0APlease%20let%20me%20know%20the%20next%20steps.%20Thank%20you!" target="_blank" rel="noopener">Get a free quote ↗</a>
+      <a class="btn ghost" href="#work">See our work ↓</a>
     </div>
-
-    <section id="menu">
-      <div class="section-head"><div class="eyebrow">A royal selection</div><h2>Our Featured Menu</h2><p>Explore a few customer favourites. These are sample dishes and prices for this portfolio demo.</p></div>
-      <div class="menu-grid">
-        <article class="dish"><div class="dish-icon">🍔</div><h3>Royal Classic Burger</h3><p>Juicy-style burger with fresh lettuce, tomato and our signature sauce.</p><div class="price">RM 18.90</div><span class="sample">Sample menu price</span></article>
-        <article class="dish"><div class="dish-icon">🍟</div><h3>Golden Crown Fries</h3><p>Crispy golden fries, lightly seasoned and perfect for sharing.</p><div class="price">RM 8.90</div><span class="sample">Sample menu price</span></article>
-        <article class="dish"><div class="dish-icon">🍗</div><h3>Royal Crispy Chicken</h3><p>A crunchy chicken favourite served with a creamy dipping sauce.</p><div class="price">RM 16.90</div><span class="sample">Sample menu price</span></article>
-        <article class="dish"><div class="dish-icon">🍕</div><h3>Cheese Feast Pizza</h3><p>A comforting shareable classic with rich cheese and savoury toppings.</p><div class="price">RM 24.90</div><span class="sample">Sample menu price</span></article>
-        <article class="dish"><div class="dish-icon">🥤</div><h3>Chilled Royal Cola</h3><p>A refreshing fizzy drink served cold with ice.</p><div class="price">RM 5.90</div><span class="sample">Sample menu price</span></article>
-        <article class="dish"><div class="dish-icon">🍰</div><h3>Golden Dessert</h3><p>A sweet finish for anyone saving room for a treat.</p><div class="price">RM 10.90</div><span class="sample">Sample menu price</span></article>
-      </div>
-    </section>
-
-    <section id="gallery">
-      <div class="section-head"><div class="eyebrow">A feast for the eyes</div><h2>Food & Good Moments</h2><p>A sample gallery layout. Replace these demo visuals with the restaurant's own food and interior photos for a real client.</p></div>
-      <div class="gallery">
-        <img src="assets/royal-bites-hero.png" alt="Royal Bites burger and fries">
-        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=85" alt="Burger with fresh toppings" loading="lazy">
-        <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=85" alt="Golden french fries" loading="lazy">
-        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=85" alt="Freshly baked pizza" loading="lazy">
-        <img src="https://images.unsplash.com/photo-1551024506-0bc0a5a1b1a5?auto=format&fit=crop&w=700&q=85" alt="Dessert inspiration" loading="lazy">
-      </div>
-    </section>
-
-    <section id="about">
-      <div class="about">
-        <div><div class="eyebrow">A little about us</div><h2>Made for good food & great company.</h2><p>At The Royal Bites, every meal is a chance to make a good moment even better. This sample brand concept shows how a restaurant can introduce its story, highlight its menu and make it easy for guests to get in touch.</p><a class="btn" href="#contact">Get in touch →</a></div>
-        <div class="about-mark" aria-hidden="true">♛</div>
-      </div>
-    </section>
+    <div class="trustline"><span>✦ Mobile-friendly layouts</span><span>✦ Clear project scope</span><span>✦ Malaysia & worldwide enquiries</span></div>
   </div>
+  <div class="showcase">
+    <div class="show-top"><span>HASNAIN DIGITAL STUDIO</span><span class="window-dots"><i></i><i></i><i></i></span></div>
+    <div class="preview">
+      <div class="preview-tag">Built around your business</div>
+      <h3>Show customers<br><span class="gradient">why they should choose you.</span></h3>
+      <p>A clear online home for your services, work and enquiries.</p>
+      <div class="preview-bars">
+        <div><b>✳ Websites</b>Business landing pages</div>
+        <div><b>▦ Business</b>Services & information</div>
+        <div><b>⌘ Contact</b>WhatsApp enquiries</div>
+        <div><b>✧ Support</b>Helpful digital extras</div>
+      </div>
+    </div>
+    <div class="floating">Let's build something ✨</div>
+  </div>
+</section>
 
-  <section class="contact" id="contact">
-    <div class="wrap"><div class="eyebrow">We'd love to hear from you</div><h2>Ready for a royal bite?</h2><p>Have a question about the menu or want to make an enquiry? Contact us and we'll be happy to help.</p><button class="btn" id="whatsappButton">✆ Enquire on WhatsApp</button><p class="sample" style="margin-top:14px">Demo website: add the restaurant's WhatsApp number before publishing for a real business.</p></div>
-  </section>
+<section class="container" id="services">
+  <div class="section-head"><div class="kicker">Services for small businesses</div><h2>Everything customers need to take the next step.</h2><p>Start with a clear website, then add practical design or digital support as your business needs it. Ask for a quote and we will agree the scope before work begins.</p></div>
+  <div class="services">
+    <article class="card"><div class="emoji">🎨</div><h3>Poster & graphic design</h3><p>Promotional posters, social media graphics, event designs and simple thumbnails.</p><a href="https://wa.me/60134559110?text=Hello%20Hasnain%20Digital%20Studio!%0A%0AI%27m%20interested%20in%20your%20poster%20and%20graphic%20design%20service.%20I%20would%20like%20to%20discuss%20a%20design%20for%20my%20business%2C%20event%20or%20social%20media.%0A%0AMy%20project%20details%3A%0A-%20Type%20of%20design%3A%0A-%20Text%20or%20information%20to%20include%3A%0A-%20Preferred%20style%20or%20colours%3A%0A-%20Deadline%3A%0A%0APlease%20let%20me%20know%20your%20price%2C%20what%20you%20need%20from%20me%2C%20and%20how%20we%20can%20get%20started.%20Thank%20you!" target="_blank" rel="noopener">Ask about design ↗</a></article>
+    <article class="card"><div class="emoji">📊</div><h3>Excel & data help</h3><p>Basic formulas, tidy spreadsheets, tables, sorting, filters and data organisation.</p><a href="https://wa.me/60134559110?text=Hello%20Hasnain%20Digital%20Studio!%0A%0AI%27m%20looking%20for%20help%20with%20an%20Excel%20spreadsheet%20or%20data%20organisation.%20I%27d%20like%20to%20explain%20what%20I%20need%20and%20check%20whether%20you%20can%20help.%0A%0AMy%20requirements%3A%0A-%20What%20the%20spreadsheet%20is%20for%3A%0A-%20Formulas%2C%20tables%20or%20filters%20needed%3A%0A-%20Approximate%20amount%20of%20data%3A%0A-%20Deadline%3A%0A%0ACould%20you%20please%20share%20your%20estimated%20price%20and%20the%20next%20steps%3F%20Thank%20you!" target="_blank" rel="noopener">Ask about Excel ↗</a></article>
+    <article class="card"><div class="emoji">🌐</div><h3>Business websites</h3><p>Clean, mobile-friendly one-page websites that introduce your business, explain your services and guide visitors to contact you.</p><a href="https://wa.me/60134559110?text=Hello%20Hasnain%20Digital%20Studio!%0A%0AI%27m%20interested%20in%20having%20a%20simple%2C%20professional%20website%20created%20for%20my%20business%20or%20project.%20I%27d%20like%20to%20discuss%20the%20design%20and%20features%20that%20would%20suit%20my%20needs.%0A%0AMy%20website%20details%3A%0A-%20Business%20or%20project%20name%3A%0A-%20Purpose%20of%20the%20website%3A%0A-%20Pages%20or%20features%20needed%3A%0A-%20Examples%20or%20style%20I%20like%3A%0A-%20Preferred%20deadline%3A%0A%0APlease%20let%20me%20know%20the%20estimated%20cost%20and%20what%20information%20you%20need%20from%20me.%20Thank%20you!" target="_blank" rel="noopener">Ask about websites ↗</a></article>
+    <article class="card"><div class="emoji">🤖</div><h3>AI chatbot planning</h3><p>Plan a simple FAQ chatbot and organise helpful answers for common customer questions.</p><a href="https://wa.me/60134559110?text=Hello%20Hasnain%20Digital%20Studio!%0A%0AI%27m%20interested%20in%20learning%20more%20about%20your%20AI%20chatbot%20planning%20service.%20I%20would%20like%20to%20explore%20a%20chatbot%20that%20can%20answer%20common%20customer%20questions%20and%20help%20people%20find%20information.%0A%0AMy%20requirements%3A%0A-%20What%20the%20chatbot%20should%20help%20with%3A%0A-%20Where%20it%20will%20be%20used%3A%0A-%20Questions%20it%20should%20answer%3A%0A-%20Preferred%20deadline%3A%0A%0ACould%20you%20explain%20what%20is%20possible%2C%20the%20estimated%20price%20and%20how%20to%20start%3F%20Thank%20you!" target="_blank" rel="noopener">Ask about AI ↗</a></article>
+  </div>
+</section>
+
+<section class="container" id="website-details">
+  <div class="section-head"><div class="kicker">Website design for everyday businesses</div><h2>A useful website should answer customers' questions.</h2><p>Whether you run a salon, restaurant, local service, shop or independent business, your website can help people understand what you offer and decide how to contact you.</p></div>
+  <div class="detail-grid">
+    <article class="detail-card"><div class="detail-icon">📱</div><h3>Designed for mobile</h3><p>Clear layouts that are easy to browse on phones, tablets and desktop screens.</p></article>
+    <article class="detail-card"><div class="detail-icon">🧭</div><h3>Clear business information</h3><p>Present your services, opening information, business details, photos and frequently asked questions in one place.</p></article>
+    <article class="detail-card"><div class="detail-icon">💬</div><h3>Simple ways to enquire</h3><p>Give visitors clear contact options, including WhatsApp enquiry links where suitable.</p></article>
+    <article class="detail-card"><div class="detail-icon">🔎</div><h3>SEO foundations</h3><p>Use descriptive page titles, useful page content, crawlable links and sitemap information to help search engines understand the site.</p></article>
+    <article class="detail-card"><div class="detail-icon">🖼️</div><h3>Visual identity</h3><p>Use consistent colours, typography and imagery that fit your business and make the website feel cohesive.</p></article>
+    <article class="detail-card"><div class="detail-icon">🤝</div><h3>Agreed project scope</h3><p>Discuss the pages, features, timeline, price and revisions before work begins, so expectations are clear.</p></article>
+  </div>
+  <div class="price-note"><strong>Need a website for a specific industry?</strong> We can discuss a suitable layout for salons, restaurants, cafés, tutors, cleaning services, repair businesses, car care businesses and other small businesses. Each project is quoted according to its requirements.</div>
+</section>
+
+<section class="container" id="work">
+  <div class="section-head"><div class="kicker">Selected concepts & sample work</div><h2>See the style and detail behind our work.</h2><p>Explore sample layouts and creative concepts. These examples demonstrate design direction; they are not presented as completed client projects.</p></div>
+  <div class="portfolio-grid">
+    <article class="work-card"><div class="work-image"><img src="brand-poster.webp" alt="Hasnain Digital neon purple and blue promotional poster featuring its crowned H mark, AI assistant and spreadsheet visuals" loading="lazy"></div><div class="work-copy"><h3>Brand & promotional design</h3><p>Neon visual identity, poster layout and service promotion.</p></div></article>
+    <article class="work-card"><div class="work-image"><div class="sheet-art" aria-hidden="true"><div class="sheet-top"><i></i><i></i><i></i></div><div class="sheet-title">SALES OVERVIEW</div><div class="sheet-grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div><div class="work-copy"><h3>Excel & data dashboards</h3><p>Organised tables, simple trackers and clear spreadsheet layouts.</p></div></article>
+    <article class="work-card"><div class="work-image"><div class="web-art" aria-hidden="true"><div class="web-bar"></div><div class="web-hero"></div><div class="web-lines"></div><div class="web-lines" style="width:52%"></div><div class="web-tiles"><i></i><i></i><i></i></div></div></div><div class="work-copy"><h3>Modern website layouts</h3><p>Clean landing pages designed for phones and desktop screens.</p></div></article>
+    <article class="work-card"><div class="work-image"><div class="chat-art" aria-hidden="true"><div class="chat-bubble">Hi! How can I help today?</div><div class="chat-bubble reply">I need help with a service.</div><div class="chat-bubble">Sure — choose a topic and I'll guide you.</div></div></div><div class="work-copy"><h3>AI chatbot concepts</h3><p>Friendly FAQ flows and helpful customer question journeys.</p></div></article>
+  </div>
+</section>
+
+<section class="container" id="process">
+  <div class="section-head"><div class="kicker">A straightforward process</div><h2>Know what happens before we begin.</h2><p>No guesswork: we discuss your needs and agree on the deliverables before starting.</p></div>
+  <div class="process">
+    <article><div class="num">01</div><h3>Tell us your idea</h3><p>Send a short description, any examples and what result you are looking for.</p></article>
+    <article><div class="num">02</div><h3>Agree the details</h3><p>We discuss the work, price, deadline and included revisions before starting.</p></article>
+    <article><div class="num">03</div><h3>Review the result</h3><p>We share the completed work for review based on the agreed project details.</p></article>
+  </div>
+</section>
+
+<section class="container" id="about">
+  <div class="about-grid">
+    <div class="about-art"><img src="hasnain-mark.webp" alt="Hasnain Digital crowned H brand mark" loading="lazy"></div>
+    <div class="about-copy"><div class="kicker">A little about us</div><h2>Small studio energy. Big attention to detail.</h2><p>Hasnain Digital Studio is an independent digital-services project focused on websites and smart business solutions. The goal is simple: make useful digital work approachable, communicate clearly and agree on expectations before every project.</p><div class="points"><span>Friendly communication</span><span>Clear project scope</span><span>Fair, agreed pricing</span></div></div>
+  </div>
+</section>
+
+<section class="container" id="faq">
+  <div class="section-head"><div class="kicker">Frequently asked questions</div><h2>Good to know before you enquire.</h2><p>Here are a few answers about working with Hasnain Digital Studio.</p></div>
+  <div class="faq-list">
+    <article class="faq-item"><h3>What types of businesses do you work with?</h3><p>We welcome enquiries from small businesses and independent operators, including salons, restaurants, cafés, tutors, local services and other business types.</p></article>
+    <article class="faq-item"><h3>Do you work with customers outside Malaysia?</h3><p>Yes. Remote project enquiries from other countries are welcome. Project details, communication, payment arrangements and timelines are agreed before work starts.</p></article>
+    <article class="faq-item"><h3>Will my website work on mobile phones?</h3><p>Mobile-friendly layouts are part of our website design approach. We aim to make key information and contact options easy to use on smaller screens.</p></article>
+    <article class="faq-item"><h3>Can you help with Google SEO?</h3><p>We can add basic SEO foundations such as page titles, descriptions, structured business information and sitemap files. Search ranking depends on Google and is not guaranteed.</p></article>
+    <article class="faq-item"><h3>How much does a website cost?</h3><p>Pricing depends on the number of pages, content, features and project requirements. Contact us with your goals for a quote before committing.</p></article>
+    <article class="faq-item"><h3>How do I get started?</h3><p>Send your business name, the type of website or service you need and your main goal. We can then discuss scope, timing and an estimated price.</p></article>
+  </div>
+</section>
+
+<section class="container" id="coverage">
+  <div class="service-area"><div class="kicker">Based in Malaysia · Remote enquiries worldwide</div><h2>Digital support for small businesses, wherever you are.</h2><p>Hasnain Digital Studio is based in Malaysia and welcomes suitable remote enquiries from businesses in other locations. We communicate about project requirements online and confirm the scope, timeline and payment arrangements before work begins.</p></div>
+</section>
+
+<section class="container" id="contact">
+  <div class="contact-box">
+    <div><div class="kicker">Request a project quote</div><h2>Tell us what your business needs next.</h2><p>Share a few details about your business and goals. We will discuss the project scope, price and timeline before any work begins.</p></div>
+    <a class="btn primary" href="https://wa.me/60134559110?text=Hello%20Hasnain%20Digital%20Studio!%0A%0AI%27d%20like%20to%20request%20a%20project%20quote.%0A%0ABusiness%20name%3A%0AWebsite%20or%20service%20needed%3A%0AMain%20goal%3A%0AImportant%20features%3A%0ATimeline%3A%0A%0APlease%20let%20me%20know%20how%20to%20proceed.%20Thank%20you!" target="_blank" rel="noopener">Request a quote ↗</a>
+  </div>
+</section>
 </main>
-
-<footer><div class="wrap footer-row"><span>♛ The Royal Bites · Good Food • Good Mood</span><span>Portfolio demo by Hasnain Digital Studio</span></div></footer>
+<footer><div class="container footer-inner"><span>© <span id="year"></span> Hasnain Digital Studio. All rights reserved.</span><span>Websites & Smart Business Solutions · Malaysia and worldwide.</span></div></footer>
 <script>
-  // Replace this with the restaurant's WhatsApp number, including country code and digits only.
-  // Example format: 60123456789
-  const WHATSAPP_NUMBER = "";
-  const message = encodeURIComponent("Hi The Royal Bites! I'd like to make an enquiry.");
-  document.getElementById("whatsappButton").addEventListener("click", () => {
-    if (!WHATSAPP_NUMBER) {
-      alert("This is a portfolio demo. Add the restaurant's WhatsApp number in index.html to activate this button.");
-      return;
-    }
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank", "noopener");
-  });
-  const toggle = document.getElementById("menuToggle");
-  const nav = document.getElementById("navLinks");
-  toggle.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
-    toggle.setAttribute("aria-expanded", String(open));
-  });
-  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => nav.classList.remove("open")));
+document.getElementById("year").textContent=new Date().getFullYear();
+(() => {
+  const root=document.documentElement;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced) return;
+  let ticking=false;
+  const updateScroll=()=>{root.style.setProperty('--scroll-shift', `${Math.min(window.scrollY,2400)*0.22}px`);ticking=false;};
+  window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(updateScroll);ticking=true;}},{passive:true});
+  window.addEventListener('pointermove',e=>{
+    const x=(e.clientX/window.innerWidth-.5)*150;
+    const y=(e.clientY/window.innerHeight-.5)*110;
+    root.style.setProperty('--mx',`${x}px`);root.style.setProperty('--my',`${y}px`);
+  },{passive:true});
+  window.addEventListener('pointerleave',()=>{root.style.setProperty('--mx','0px');root.style.setProperty('--my','0px');});
+  updateScroll();
+})();
 </script>
 </body>
 </html>
