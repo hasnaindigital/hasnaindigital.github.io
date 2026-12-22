@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover The Royal Bites: delicious food, a welcoming atmosphere and a menu made for good moments. Explore our sample menu and get in touch.">
+  <meta name="theme-color" content="#090806">
+  <title>The Royal Bites | Good Food • Good Mood</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#090806;--panel:#15110b;--gold:#e9b83f;--gold2:#ffd76a;--cream:#f7f0df;--muted:#bdb4a3;--line:rgba(233,184,63,.25)}
+    *{box-sizing:border-box;scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--cream);font-family:"DM Sans",sans-serif}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1160px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(9,8,6,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:10px;font-family:"Playfair Display",serif;font-weight:800;color:var(--gold2);font-size:1.28rem;line-height:1}
+    .crown{font-size:2rem}
+    .links{display:flex;align-items:center;gap:27px;color:#eee5d4;font-size:.92rem}
+    .links a:hover{color:var(--gold2)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 19px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#171006;font-weight:700;border:1px solid var(--gold);transition:.2s;cursor:pointer}
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+    .btn.outline{background:transparent;color:var(--gold2)}
+    .menu-toggle{display:none;background:none;color:var(--gold2);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:1.2rem}
+    .hero{min-height:610px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:65px 0;background:radial-gradient(ellipse at 80% 45%,rgba(151,89,15,.16),transparent 48%)}
+    .eyebrow{color:var(--gold2);letter-spacing:.22em;text-transform:uppercase;font-size:.76rem;font-weight:700}
+    h1,h2,h3{font-family:"Playfair Display",serif}
+    h1{font-size:clamp(3rem,6vw,5.4rem);line-height:.98;margin:16px 0;color:var(--gold2)}
+    .hero p{color:#e4dac9;font-size:1.1rem;line-height:1.8;max-width:520px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+    .hero-art{position:relative}
+    .hero-art img{width:100%;display:block;border-radius:18px;border:1px solid var(--line);box-shadow:0 25px 70px #0009}
+    .hero-note{position:absolute;bottom:18px;left:18px;background:#090806d9;border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:var(--gold2);font-family:"Playfair Display",serif}
+    .features{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:23px 0;margin-bottom:80px;text-align:center}
+    .features div{padding:8px;border-right:1px solid var(--line);color:var(--muted);font-size:.9rem}
+    .features div:last-child{border:0}.features strong{display:block;color:var(--gold2);font-size:1rem;margin-bottom:5px}
+    section{padding:70px 0}
+    .section-head{text-align:center;max-width:650px;margin:0 auto 38px}
+    .section-head h2{font-size:clamp(2.2rem,4vw,3.2rem);margin:10px 0;color:var(--gold2)}
+    .section-head p{color:var(--muted);line-height:1.7}
+    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .dish{background:linear-gradient(145deg,#1a150d,#100e0a);border:1px solid var(--line);border-radius:16px;padding:23px;transition:.2s}
+    .dish:hover{transform:translateY(-4px);border-color:var(--gold)}
+    .dish-icon{font-size:2rem}.dish h3{font-size:1.35rem;margin:12px 0 7px}.dish p{color:var(--muted);line-height:1.6;font-size:.92rem;min-height:46px}
+    .price{color:var(--gold2);font-weight:700;font-size:1.1rem}
+    .sample{display:block;color:#9e927e;font-size:.75rem;margin-top:9px}
+    .gallery{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px}
+    .gallery img{width:100%;height:220px;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+    .gallery img:first-child{height:454px;grid-row:span 2}
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center;background:linear-gradient(120deg,#171108,#0b0906);border:1px solid var(--line);border-radius:22px;padding:clamp(25px,5vw,55px)}
+    .about h2{font-size:2.7rem;color:var(--gold2);margin:10px 0}
+    .about p{color:var(--muted);line-height:1.85}
+    .about-mark{font-size:8rem;text-align:center;color:var(--gold2);text-shadow:0 10px 45px #d99b2a55}
+    .contact{text-align:center;background:radial-gradient(ellipse at center,#2a1b08 0%,#090806 68%);border-top:1px solid var(--line)}
+    .contact h2{font-size:clamp(2.2rem,4vw,3.2rem);color:var(--gold2);margin:12px 0}
+    .contact p{color:var(--muted);margin:0 auto 25px;max-width:560px;line-height:1.7}
+    footer{border-top:1px solid var(--line);padding:25px 0;color:#a89d8b;font-size:.85rem}
+    .footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:800px){.links{display:none;position:absolute;top:76px;left:0;right:0;background:#0d0b08;padding:20px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.links.open{display:flex}.menu-toggle{display:block}.nav>.btn{display:none}.hero{grid-template-columns:1fr;padding:48px 0}.hero-art{order:-1}.features{grid-template-columns:repeat(2,1fr);margin-bottom:35px}.features div:nth-child(2){border-right:0}.features div:nth-child(-n+2){border-bottom:1px solid var(--line)}.menu-grid{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}.about-mark{font-size:5rem}.gallery{grid-template-columns:1fr 1fr}.gallery img:first-child{height:240px;grid-row:auto;grid-column:span 2}}
+    @media(max-width:520px){.menu-grid{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}.gallery img{height:150px}.gallery img:first-child{height:190px}.hero p{font-size:1rem}.features div{font-size:.8rem}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home"><span class="crown">♛</span><span>The Royal Bites</span></a>
+    <nav class="links" id="navLinks" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn outline" href="#contact">✆ WhatsApp Enquiry</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero" id="home">
+      <div>
+        <div class="eyebrow">Good food • Good mood</div>
+        <h1>The Royal<br>Bites</h1>
+        <p>Delicious food, made with love. Discover satisfying favourites, welcoming vibes and a little taste of something special.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#menu">🍴 Explore Menu →</a>
+          <a class="btn outline" href="#contact">✆ Enquire with us</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="assets/royal-bites-hero.png" alt="The Royal Bites premium burger, fries and drink hero artwork">
+        <div class="hero-note">Taste the Royal Difference ✦</div>
+      </div>
+    </section>
+
+    <div class="features">
+      <div><strong>✦ Fresh Ingredients</strong>Made with care</div>
+      <div><strong>♢ Premium Quality</strong>Thoughtful flavours</div>
+      <div><strong>♡ Great Ambience</strong>Good times together</div>
+      <div><strong>★ Customer Loved</strong>Made for sharing</div>
+    </div>
+
+    <section id="menu">
+      <div class="section-head"><div class="eyebrow">A royal selection</div><h2>Our Featured Menu</h2><p>Explore a few customer favourites. These are sample dishes and prices for this portfolio demo.</p></div>
+      <div class="menu-grid">
+        <article class="dish"><div class="dish-icon">🍔</div><h3>Royal Classic Burger</h3><p>Juicy-style burger with fresh lettuce, tomato and our signature sauce.</p><div class="price">RM 18.90</div><span class="sample">Sample menu price</span></article>
+        <article class="dish"><div class="dish-icon">🍟</div><h3>Golden Crown Fries</h3><p>Crispy golden fries, lightly seasoned and perfect for sharing.</p><div class="price">RM 8.90</div><span class="sample">Sample menu price</span></article>
+        <article class="dish"><div class="dish-icon">🍗</div><h3>Royal Crispy Chicken</h3><p>A crunchy chicken favourite served with a creamy dipping sauce.</p><div class="price">RM 16.90</div><span class="sample">Sample menu price</span></article>
+        <article class="dish"><div class="dish-icon">🍕</div><h3>Cheese Feast Pizza</h3><p>A comforting shareable classic with rich cheese and savoury toppings.</p><div class="price">RM 24.90</div><span class="sample">Sample menu price</span></article>
+        <article class="dish"><div class="dish-icon">🥤</div><h3>Chilled Royal Cola</h3><p>A refreshing fizzy drink served cold with ice.</p><div class="price">RM 5.90</div><span class="sample">Sample menu price</span></article>
+        <article class="dish"><div class="dish-icon">🍰</div><h3>Golden Dessert</h3><p>A sweet finish for anyone saving room for a treat.</p><div class="price">RM 10.90</div><span class="sample">Sample menu price</span></article>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="section-head"><div class="eyebrow">A feast for the eyes</div><h2>Food & Good Moments</h2><p>A sample gallery layout. Replace these demo visuals with the restaurant's own food and interior photos for a real client.</p></div>
+      <div class="gallery">
+        <img src="assets/royal-bites-hero.png" alt="Royal Bites burger and fries">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=85" alt="Burger with fresh toppings" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=85" alt="Golden french fries" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=85" alt="Freshly baked pizza" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1551024506-0bc0a5a1b1a5?auto=format&fit=crop&w=700&q=85" alt="Dessert inspiration" loading="lazy">
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="about">
+        <div><div class="eyebrow">A little about us</div><h2>Made for good food & great company.</h2><p>At The Royal Bites, every meal is a chance to make a good moment even better. This sample brand concept shows how a restaurant can introduce its story, highlight its menu and make it easy for guests to get in touch.</p><a class="btn" href="#contact">Get in touch →</a></div>
+        <div class="about-mark" aria-hidden="true">♛</div>
+      </div>
+    </section>
+  </div>
+
+  <section class="contact" id="contact">
+    <div class="wrap"><div class="eyebrow">We'd love to hear from you</div><h2>Ready for a royal bite?</h2><p>Have a question about the menu or want to make an enquiry? Contact us and we'll be happy to help.</p><button class="btn" id="whatsappButton">✆ Enquire on WhatsApp</button><p class="sample" style="margin-top:14px">Demo website: add the restaurant's WhatsApp number before publishing for a real business.</p></div>
+  </section>
+</main>
+
+<footer><div class="wrap footer-row"><span>♛ The Royal Bites · Good Food • Good Mood</span><span>Portfolio demo by Hasnain Digital Studio</span></div></footer>
+<script>
+  // Replace this with the restaurant's WhatsApp number, including country code and digits only.
+  // Example format: 60123456789
+  const WHATSAPP_NUMBER = "";
+  const message = encodeURIComponent("Hi The Royal Bites! I'd like to make an enquiry.");
+  document.getElementById("whatsappButton").addEventListener("click", () => {
+    if (!WHATSAPP_NUMBER) {
+      alert("This is a portfolio demo. Add the restaurant's WhatsApp number in index.html to activate this button.");
+      return;
+    }
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank", "noopener");
+  });
+  const toggle = document.getElementById("menuToggle");
+  const nav = document.getElementById("navLinks");
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => nav.classList.remove("open")));
+</script>
+</body>
+</html>
